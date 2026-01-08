@@ -1,0 +1,40 @@
+public class NIMdanNama {
+    public static void main(String[] args){
+
+        Mahasiswa [] mhs = {
+            new Mahasiswa ("Pleg", 676767),
+            new Mahasiswa ("Taki", 787878),
+            new Mahasiswa ("Rifal", 898989),
+            new Mahasiswa ("Defa", 909090),
+        };
+        String cari = "Defa";
+        int posisi = -1;
+        boolean ditemukan = false;
+
+        for (int i = 0; i < mhs.length; i++){
+            if (mhs[i].nama.equalsIgnoreCase(cari)){
+                posisi = i;
+                ditemukan = true;
+                break;
+            }
+        }
+         System.out.println(ditemukan ? "Nama ditemukan" : "Nama tidak ditemukan");
+
+        if (posisi != -1){
+            System.out.println("Data ditemukan pada indeks ke-" + posisi);
+        } else {
+            System.out.println("Data tidak ditemukan");
+        }
+ }
+
+static class Mahasiswa {
+    String nama;
+    int nim;
+
+    Mahasiswa(String nama, int nim) {
+        this.nama = nama;
+        this.nim = nim;
+    }
+
+}
+}
